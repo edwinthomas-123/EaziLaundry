@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model LaundryOrder {
+  id           String   @id @default(cuid())
+  tagCode      String   @unique
+  customerName String
+  phone        String
+  serviceType  String   // Wash & Fold | Dry Clean | Steam Iron
+  garmentCount Int
+  weightKg     Float    @default(0)
+  rackBin      String   @default("RACK-A1")
+  status       String   @default("RECEIVED") // RECEIVED | WASHING | IRONING | PACKED | DELIVERED
+  pickupSlot   String   @default("06:00 PM - 08:00 PM")
+  totalAmount  Float
+  paid         Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status])
+}
